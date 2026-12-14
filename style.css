@@ -51,9 +51,9 @@ nav a:is(:hover,:focus-visible,:active){color:light-dark(#000,#fff);background:l
 #field.on{opacity:1;background:none}
 .meet{margin:auto 0;padding:24px 0 40px;width:fit-content}
 h1{font:500 clamp(46px,11vw,132px)/1 "Host Grotesk",Geist,sans-serif;letter-spacing:-.05em}
-.sub{position:relative;font:400 clamp(21px,2.5vw,30px)/1.3 "Host Grotesk",Geist,sans-serif;letter-spacing:-.02em;margin-top:clamp(18px,2.4vw,30px);padding-bottom:12px;max-width:38em;width:fit-content;text-wrap:balance}
+.sub{position:relative;font:400 clamp(21px,2.5vw,30px)/1.3 "Host Grotesk",Geist,sans-serif;letter-spacing:-.02em;margin-top:clamp(18px,2.4vw,30px);padding-bottom:12px;max-width:38em;width:fit-content;text-wrap:balance;color:var(--soft);transition:color .3s}
 .sub::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:light-dark(#161617,#fff);box-shadow:0 0 8px var(--glow-near),0 0 24px var(--glow-far);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
-@media(hover:hover){.meet:hover .sub::after{transform:none}}
+@media(hover:hover){.meet:hover .sub::after{transform:none}.sub:hover{color:var(--ink)}}
 .more{margin-top:12px;font-size:17px;color:var(--soft)}
 .figs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .figs b{display:block;font-size:34px;letter-spacing:-.04em;line-height:1.1}
