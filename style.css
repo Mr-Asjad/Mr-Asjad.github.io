@@ -1,0 +1,167 @@
+/* Fonts: Host Grotesk for the opening, Geist for everything else, a dot-matrix face for the name's hover effect */
+@font-face{font-family:"Host Grotesk";font-weight:400 500;font-display:swap;src:url(assets/fonts/host-grotesk.woff2) format("woff2")}
+@font-face{font-family:Geist;font-weight:100 900;font-display:swap;src:url(assets/fonts/geist.woff2) format("woff2")}
+@font-face{font-family:Dots;font-weight:900;font-display:swap;src:url(assets/fonts/doto-name.woff2) format("woff2")}
+
+:root{color-scheme:light dark;
+  --bg:light-dark(#fcfcfb,#111112);--ink:light-dark(#161617,#f1f1ef);--soft:light-dark(#5c5c64,#a8a8ad);
+  --line:light-dark(#e4e4e1,#2b2b2e);--tint:light-dark(#f2f2f0,#1b1b1d);
+  --glow-near:light-dark(rgb(22 22 23/.35),rgb(255 255 255/.85));--glow-far:light-dark(rgb(22 22 23/.22),rgb(255 255 255/.5));
+  --ease:cubic-bezier(.16,1,.3,1)}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:92px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit}
+img,video,canvas{display:block;max-width:100%}
+h1,h2,h3{font-weight:500;text-wrap:balance}
+h2{font-size:clamp(28px,3.5vw,42px);line-height:1.12;letter-spacing:-.035em;max-width:24ch}
+h3{font-size:21px;line-height:1.3;letter-spacing:-.015em}
+p{max-width:62ch;text-wrap:pretty}
+b{font-weight:500}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
+.wrap{width:min(1080px,100% - 48px);margin-inline:auto}
+.lead{font-size:19px;margin-top:14px;color:var(--soft)}
+.small{font-size:15px;color:var(--soft);margin-top:14px}
+.touch{display:none}
+@media(hover:none){.touch{display:inline}.mouse{display:none}}
+
+/* ---------- Menu bar: see-through over the opening, solid once the page scrolls ---------- */
+.bar{position:fixed;z-index:10;inset:0 0 auto;border-bottom:1px solid transparent}
+.bar.scrolled{background:var(--bg);border-color:var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:66px}
+.home{display:inline-flex;align-items:center;min-height:44px;font-weight:500;letter-spacing:-.02em;text-decoration:none;visibility:hidden}
+.scrolled .home{visibility:visible}
+nav{position:relative;display:flex;gap:2px;margin-right:-16px;border-radius:14px}
+nav::before{content:"";position:absolute;inset:-5px;border-radius:inherit;background:radial-gradient(110px circle at var(--x,50%) 50%,light-dark(rgb(22 22 23/.09),rgb(255 255 255/.18)),transparent);opacity:0;transition:opacity .25s;pointer-events:none}
+nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:9px;font-size:16px;text-decoration:none;color:var(--soft);transition:color .2s,box-shadow .2s,text-shadow .2s}
+nav a[aria-current]{color:var(--ink)}
+nav a[aria-current]::after{content:"";position:absolute;left:16px;right:16px;bottom:7px;height:2px;border-radius:2px;background:var(--ink)}
+@media(hover:hover){nav:hover::before{opacity:1}}
+nav a:is(:hover,:focus-visible,:active){color:light-dark(#000,#fff);background:light-dark(#fff,rgb(255 255 255/.12));box-shadow:0 0 0 1px light-dark(rgb(22 22 23/.16),rgb(255 255 255/.28)),0 4px 24px light-dark(rgb(22 22 23/.2),rgb(255 255 255/.26));text-shadow:0 0 16px light-dark(transparent,rgb(255 255 255/.75))}
+
+/* ---------- Opening: the words are there from the first paint; only the dots behind them move ---------- */
+.open{position:relative;isolation:isolate}
+.open>.wrap{min-height:100svh;display:flex;flex-direction:column;padding:90px 0 36px}
+/* Still dots until the script draws them */
+#field,#shine{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+#field{opacity:.16;background:radial-gradient(circle,var(--ink) 1.2px,transparent 1.6px) 0 0/26px 26px}
+#field.on{opacity:1;background:none}
+.meet{margin:auto 0;padding:24px 0 40px;width:fit-content}
+h1{font:500 clamp(46px,11vw,132px)/1 "Host Grotesk",Geist,sans-serif;letter-spacing:-.05em}
+.sub{position:relative;font:400 clamp(21px,2.5vw,30px)/1.3 "Host Grotesk",Geist,sans-serif;letter-spacing:-.02em;margin-top:clamp(18px,2.4vw,30px);padding-bottom:12px;max-width:38em;width:fit-content;text-wrap:balance}
+.sub::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:light-dark(#161617,#fff);box-shadow:0 0 8px var(--glow-near),0 0 24px var(--glow-far);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+@media(hover:hover){.meet:hover .sub::after{transform:none}}
+.more{margin-top:12px;font-size:17px;color:var(--soft)}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.figs b{display:block;font-size:34px;letter-spacing:-.04em;line-height:1.1}
+.figs span{display:block;font-size:15px;line-height:1.45;color:var(--soft);margin-top:8px;max-width:27ch}
+
+/* Name: letters near the pointer become dot-matrix letters, on the same baseline and width */
+.w{display:inline-block;white-space:nowrap}
+.c{display:inline-grid;align-items:baseline;justify-items:center}
+.c>i,.c::after{grid-area:1/1;font-style:normal}
+.c::after{content:attr(data-c);width:0;display:flex;justify-content:center;font-family:Dots;font-weight:900;font-size:.95em;letter-spacing:0;color:transparent}
+.c[data-c=j]::after{transform:translateX(-.184em)}
+.c[data-c=m]::after{transform:scaleX(1.55)}
+.c[data-c=M]::after{transform:scaleX(1.35)}
+.c.dots{color:transparent}
+.c.dots::after{color:light-dark(#7c7c81,#b2b2b7)}
+
+/* ---------- Sections ---------- */
+main>section{padding-top:clamp(76px,10vw,136px)}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:24px 64px;align-items:start}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px 64px;margin-top:30px}
+p+p,h3+p,.rows p{margin-top:14px}
+article{margin-top:clamp(44px,5vw,64px)}
+article+article{margin-top:clamp(72px,9vw,120px)}
+.shot{width:100%;height:auto;border-radius:14px;background:var(--tint)}
+.side{display:grid;grid-template-columns:7fr 5fr;gap:24px 56px;align-items:center}
+.views{display:grid;grid-template-columns:635fr 469fr;gap:clamp(10px,1.6vw,20px)}
+/* Videos: a frame that holds its own play or pause button */
+.film{position:relative}
+.film>button{position:absolute;left:14px;bottom:14px;border-color:transparent;background:rgb(17 17 18/.86);color:#fff}
+.film>button.play{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);min-height:52px;padding:0 24px;white-space:nowrap}
+.film>button:is(:hover,:focus-visible){border-color:rgb(255 255 255/.5)}
+.links{display:flex;flex-wrap:wrap;gap:10px;max-width:none}
+.links a,button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:500 16px/1 Geist,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer;transition:box-shadow .2s,border-color .2s}
+:is(.links a,button):is(:hover,:focus-visible){border-color:light-dark(rgb(22 22 23/.3),rgb(255 255 255/.4));box-shadow:0 4px 24px light-dark(rgb(22 22 23/.18),rgb(255 255 255/.22))}
+button[aria-pressed=true],button.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* Booking demo */
+.sched{background:var(--tint);border-radius:14px;padding:clamp(18px,3vw,32px);margin-top:40px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.lane{display:grid;grid-template-columns:104px 1fr;align-items:center;margin-top:14px}
+.lane>b{font-size:15px;font-weight:400;color:var(--soft)}
+.track{position:relative;height:50px;border-radius:8px;background:var(--bg)}
+.slot{position:absolute;top:4px;bottom:4px;padding:0 1.5px}
+.slot i{display:grid;place-items:center;height:100%;border-radius:6px;background:var(--ink);color:var(--bg);font-style:normal;font-size:14px;font-weight:500;overflow:hidden}
+.hours{display:grid;grid-template-columns:repeat(4,1fr);margin:6px 0 0 104px;font-size:14px;color:var(--soft)}
+#res{margin-top:18px;font-weight:500;min-height:1.6em}
+
+/* Steering wheel: the photo, with the project's own detection drawn over it on hover */
+.rig{position:relative;overflow:hidden;border-radius:14px}
+.rig svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;filter:drop-shadow(0 0 5px rgb(255 255 255/.7))}
+.rig rect{stroke-width:2;vector-effect:non-scaling-stroke}
+.rig circle{fill:#fff;stroke:none}
+.rig path{stroke-width:4;stroke-dasharray:1}
+.read{position:absolute;left:14px;bottom:14px;padding:6px 12px;border-radius:8px;background:rgb(17 17 18/.82);color:#fff;font-size:15px}
+@media(hover:hover){
+  .rig :is(rect,circle),.read{opacity:0;transition:opacity .25s}
+  .rig path{stroke-dashoffset:1;transition:stroke-dashoffset .5s var(--ease)}
+  .rig:hover :is(rect,circle,.read){opacity:1}
+  .rig:hover path{stroke-dashoffset:0}
+  .rig:hover .read{transition-delay:.25s}
+}
+
+.roti>.film,.roti>video{align-self:start}
+.roti{display:grid;grid-template-columns:minmax(0,1fr) 23.6%;gap:20px;margin-top:40px}
+.phone{height:0;min-height:100%;object-fit:cover;object-position:top}
+
+.rows>li{padding-bottom:22px}
+.rows>li+li{border-top:1px solid var(--line);padding-top:22px}
+.rows p{margin-top:4px;color:var(--soft)}
+dl{display:grid;gap:26px}
+dt{font-weight:500}
+dd{color:var(--soft);margin-top:2px}
+
+.scene{position:relative;overflow:hidden;margin-top:48px;background:var(--tint);border-radius:14px;aspect-ratio:2/1}
+#road{width:100%;height:100%;touch-action:pan-y}
+
+.mail{display:inline-block;font-size:clamp(18px,3.5vw,38px);letter-spacing:-.035em;font-weight:500;line-height:1.3;margin:34px 0 24px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:var(--soft)}
+.mail:hover{text-decoration-color:var(--ink)}
+footer{margin-top:clamp(76px,10vw,136px)}
+footer .wrap{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:24px 0 32px;font-size:15px;color:var(--soft)}
+
+@media(max-width:800px){
+  .split,.pair,.side{grid-template-columns:1fr}
+  .roti{gap:12px}
+}
+@media(max-width:600px){
+  .wrap{width:calc(100% - 40px)}
+  body{font-size:16px}
+  .lead{font-size:18px}
+  .home{display:none}
+  .bar .wrap{min-height:58px}
+  nav{flex:1;justify-content:space-between;margin:0 -10px}
+  nav a{padding:0 10px}
+  nav a[aria-current]::after{left:10px;right:10px}
+  .open>.wrap{padding:72px 0 24px}
+  .meet{padding:8px 0 24px}
+  .more{font-size:16px}
+  .figs{gap:14px}
+  .figs b{font-size:25px}
+  .figs span{font-size:13.5px;line-height:1.35;margin-top:5px}
+  .roti{grid-template-columns:1fr}
+  .phone{height:auto;min-height:0;aspect-ratio:1/1}
+  .scene{aspect-ratio:1/1}
+  .lane{grid-template-columns:1fr;gap:6px}
+  .hours{margin-left:0}
+  .slot i{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,::before,::after{transition:none!important}
+}
